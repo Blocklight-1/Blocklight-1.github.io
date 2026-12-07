@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Blocklight</title>
+<meta name="description" content="Blocklight: proyectos de software y contacto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papel: #EEF1F5;
+    --tinta: #1B2233;
+    --tinta-suave: #4A5368;
+    --cobalto: #2F4BD8;
+    --ambar: #F2A33A;
+    --rosa: #E2557E;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --texto: "Atkinson Hyperlegible", system-ui, sans-serif;
+    --foco: var(--cobalto);
+    --sobre-ambar: #1B2233;
+    --mezcla: multiply;   /* en claro los bloques se oscurecen al cruzarse, como un vitral */
+  }
+  /* Tema oscuro: los bloques se suman como focos de luz de colores */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --papel: #121826;
+      --tinta: #E9EDF5;
+      --tinta-suave: #A7B0C4;
+      --cobalto: #3553E6;
+      --foco: #8FA2FF;
+      --mezcla: screen;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--papel); color: var(--tinta); font: 400 1.0625rem/1.65 var(--texto); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+  .ancho { max-width: 1080px; margin-inline: auto; padding-inline: 28px; }
+
+  /* Cabecera */
+  .cabecera { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 22px; }
+  .marca { font: 800 1.15rem var(--display); text-decoration: none; letter-spacing: -.01em; }
+  .menu { display: flex; gap: 26px; list-style: none; }
+  .menu a { text-decoration: none; color: var(--tinta-suave); }
+  .menu a:hover { color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; }
+  .idiomas { display: flex; border: 2px solid var(--tinta); }
+  .idiomas button { font: 700 .85rem var(--texto); background: none; border: 0; padding: 6px 11px; cursor: pointer; color: var(--tinta); }
+  .idiomas button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+
+  /* Portada: el nombre bajo bloques de luz de color */
+  .portada { padding-block: 72px 96px; }
+  .vitral { position: relative; }
+  .vitral h1 {
+    font: 800 clamp(3.6rem, 15.5vw, 11.5rem)/.9 var(--display);
+    letter-spacing: -.045em; position: relative;
+  }
+  .bloque { position: absolute; mix-blend-mode: var(--mezcla); pointer-events: none; }
+  .b1 { background: var(--cobalto); width: 30%; height: 78%; left: 38%; top: -18%; }
+  .b2 { background: var(--ambar);   width: 24%; height: 92%; left: 58%; top: 22%; }
+  .b3 { background: var(--rosa);    width: 18%; height: 60%; left: 80%; top: -6%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bloque { animation: entra 1.1s cubic-bezier(.2,.8,.2,1) both; }
+    .b1 { --dx: -60px; --dy: -30px; }
+    .b2 { --dx: 40px;  --dy: 60px; animation-delay: .12s; }
+    .b3 { --dx: 70px;  --dy: -40px; animation-delay: .24s; }
+    @keyframes entra { from { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+  }
+  .quien { display: grid; grid-template-columns: auto 1fr; gap: 8px 28px; margin-top: 56px; align-items: baseline; max-width: 760px; }
+  .quien strong { font: 800 1.6rem var(--display); }
+  .quien p { font-size: 1.3rem; color: var(--tinta-suave); max-width: 34ch; }
+
+  /* Secciones */
+  section { padding-block: 88px; }
+  h2 { font: 800 clamp(2rem, 4.5vw, 3rem)/1.05 var(--display); letter-spacing: -.02em; margin-bottom: 36px; }
+  .sobre { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; }
+  .sobre p { max-width: 60ch; }
+  .sobre p + p { margin-top: 16px; }
+  .habilidades { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; list-style: none; }
+  .habilidades li { border: 2px solid var(--tinta); padding: 5px 14px; font-weight: 700; font-size: .95rem; }
+
+  .proyectos { list-style: none; border-top: 3px solid var(--tinta); }
+  .proyecto { display: grid; grid-template-columns: 56px 1fr 1.4fr; gap: 28px; padding-block: 36px; border-bottom: 3px solid var(--tinta); align-items: start; }
+  .chip { width: 56px; height: 56px; }
+  .proyecto h3 { font: 800 clamp(1.6rem, 3vw, 2.2rem)/1.1 var(--display); letter-spacing: -.02em; }
+  .tec { margin-top: 6px; color: var(--tinta-suave); font-size: .95rem; }
+  .proyecto p { max-width: 52ch; }
+  .accion { display: inline-block; margin-top: 14px; font-weight: 700; text-underline-offset: 4px; }
+
+  .contacto { background: var(--cobalto); color: #fff; }
+  .contacto h2 { color: #fff; }
+  .contacto p { font-size: 1.25rem; max-width: 40ch; margin-bottom: 32px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .boton { font: 700 1.05rem var(--texto); border: 0; cursor: pointer; padding: 15px 26px; background: var(--ambar); color: var(--sobre-ambar); }
+  .boton:hover { background: #fff; color: var(--sobre-ambar); }
+  .boton.sec { background: transparent; color: #fff; border: 2px solid #fff; }
+  .boton.sec:hover { background: #fff; color: var(--cobalto); }
+  .contacto a#correo { font: 800 clamp(1.3rem, 3.5vw, 2rem) var(--display); color: #fff; text-underline-offset: 6px; word-break: break-all; }
+  .contacto :focus-visible { outline-color: #fff; }
+
+  footer { padding-block: 28px; font-size: .9rem; color: var(--tinta-suave); }
+
+  @media (max-width: 760px) {
+    .menu { display: none; }
+    section { padding-block: 56px; }
+    .vitral h1 { font-size: 19vw; }
+    .portada { padding-block: 40px 64px; }
+    .quien { grid-template-columns: 1fr; margin-top: 40px; }
+    .sobre { grid-template-columns: 1fr; gap: 8px; }
+    .proyecto { grid-template-columns: 1fr; gap: 14px; }
+    .chip { width: 36px; height: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="ancho cabecera">
+  <a class="marca" href="#">Blocklight</a>
+  <nav aria-label="Principal">
+    <ul class="menu">
+      <li><a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a></li>
+      <li><a href="#proyectos" data-i18n="nav.projects">Proyectos</a></li>
+      <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
+    </ul>
+  </nav>
+  <div class="idiomas" role="group" aria-label="Idioma / Language">
+    <button data-lang="es" aria-pressed="true">ES</button>
+    <button data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+  <section class="portada ancho" aria-labelledby="titulo">
+    <div class="vitral">
+      <h1 id="titulo">Blocklight</h1>
+      <span class="bloque b1" aria-hidden="true"></span>
+      <span class="bloque b2" aria-hidden="true"></span>
+      <span class="bloque b3" aria-hidden="true"></span>
+    </div>
+    <div class="quien">
+      <strong>Blocklight</strong>
+      <p data-i18n="hero.line">Aprendo a programar y miro cada problema desde otro ángulo.</p>
+    </div>
+  </section>
+
+  <section id="sobre-mi" class="ancho sobre">
+    <h2 data-i18n="about.title">Sobre mí</h2>
+    <div>
+      <p data-i18n="about.p1"></p>
+      <p data-i18n="about.p2"></p>
+      <ul class="habilidades">
+        <li data-i18n="skill.angles"></li>
+        <li data-i18n="skill.ai"></li>
+        <li>Python</li>
+        <li>Flutter</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="proyectos" class="ancho">
+    <h2 data-i18n="projects.title">Proyectos</h2>
+    <ul class="proyectos">
+      <li class="proyecto">
+        <span class="chip" style="background: var(--cobalto)" aria-hidden="true"></span>
+        <div><h3>Automato</h3><div class="tec">Python, PySide6</div></div>
+        <div>
+          <p data-i18n="p.automato"></p>
+          <a class="accion" href="https://github.com/Blocklight-1/Automato" target="_blank" rel="noopener" data-i18n="link.repo">Ver en GitHub</a>
+        </div>
+      </li>
+      <li class="proyecto">
+        <span class="chip" style="background: var(--ambar)" aria-hidden="true"></span>
+        <div><h3>Open IPTV</h3><div class="tec">Flutter</div></div>
+        <div>
+          <p data-i18n="p.iptv"></p>
+          <a class="accion" href="https://github.com/Blocklight-1/Open-IPTV" target="_blank" rel="noopener" data-i18n="link.repo">Ver en GitHub</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <div class="ancho">
+      <h2 data-i18n="contact.title">¿Hablamos?</h2>
+      <p data-i18n="contact.text"></p>
+      <div class="fila">
+        <button class="boton" id="mostrar-correo" data-i18n="contact.show">Mostrar correo</button>
+        <a id="correo" hidden></a>
+        <button class="boton sec" id="copiar-correo" hidden data-i18n="contact.copy">Copiar</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ancho">© <span data-year></span> <span data-i18n="footer"></span></footer>
+
+<script>
+// Textos de la web en español e inglés, cambio de idioma y correo protegido.
+// Para cambiar un texto, edítalo aquí en los dos idiomas.
+const TEXTOS = {
+  es: {
+    title: "Blocklight",
+    "nav.about": "Sobre mí",
+    "nav.projects": "Proyectos",
+    "nav.contact": "Contacto",
+    "hero.line": "Aprendo a programar y miro cada problema desde otro ángulo.",
+    "about.title": "Sobre mí",
+    "about.p1": "Empecé a programar hace poco y desde entonces no he parado de construir cosas: un cliente de correo con IA y un reproductor IPTV.",
+    "about.p2": "Lo que más me gusta es resolver problemas probando el ángulo que nadie había probado. Trabajo codo con codo con Claude: la IA me ayuda a ir más rápido y yo decido hacia dónde vamos.",
+    "skill.angles": "Resolver problemas desde otros ángulos",
+    "skill.ai": "Desarrollo con IA (Claude)",
+    "projects.title": "Proyectos",
+    "p.automato": "Correo con IA para Windows en el que la IA solo propone y tú decides. Ninguna acción se ejecuta sin tu aprobación.",
+    "p.iptv": "Reproductor IPTV para Windows y Android. Admite listas M3U y Xtream Codes, guía de programación, películas y series.",
+    "link.repo": "Ver en GitHub",
+    "contact.title": "¿Hablamos?",
+    "contact.text": "Si tienes una idea, una propuesta o una pregunta, escríbeme.",
+    "contact.show": "Mostrar correo",
+    "contact.copy": "Copiar",
+    "contact.copied": "Copiado",
+    "footer": "Hecho por Blocklight"
+  },
+  en: {
+    title: "Blocklight",
+    "nav.about": "About",
+    "nav.projects": "Projects",
+    "nav.contact": "Contact",
+    "hero.line": "I'm learning to code, and I look at every problem from another angle.",
+    "about.title": "About me",
+    "about.p1": "I started programming recently and haven't stopped building since: an AI email client and an IPTV player.",
+    "about.p2": "What I enjoy most is solving problems by trying the angle nobody tried. I work side by side with Claude: AI helps me move faster, and I decide where we go.",
+    "skill.angles": "Solving problems from other angles",
+    "skill.ai": "AI-assisted development (Claude)",
+    "projects.title": "Projects",
+    "p.automato": "AI email for Windows where the AI only suggests and you decide. Nothing runs without your approval.",
+    "p.iptv": "IPTV player for Windows and Android. Supports M3U and Xtream Codes playlists, a TV guide, movies, and series.",
+    "link.repo": "View on GitHub",
+    "contact.title": "Let's talk",
+    "contact.text": "If you have an idea, a proposal, or a question, write to me.",
+    "contact.show": "Show email",
+    "contact.copy": "Copy",
+    "contact.copied": "Copied",
+    "footer": "Made by Blocklight"
+  }
+};
+
+let idioma = "es";
+
+function ponerIdioma(lang) {
+  idioma = lang;
+  document.documentElement.lang = lang;
+  document.title = TEXTOS[lang].title;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const t = TEXTOS[lang][el.dataset.i18n];
+    if (t != null) el.textContent = t;
+  });
+  document.querySelectorAll("[data-lang]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  try { localStorage.setItem("idioma", lang); } catch (e) {}
+}
+
+document.querySelectorAll("[data-lang]").forEach(b =>
+  b.addEventListener("click", () => ponerIdioma(b.dataset.lang)));
+
+let guardado = null;
+try { guardado = localStorage.getItem("idioma"); } catch (e) {}
+ponerIdioma(guardado || (navigator.language.toLowerCase().startsWith("es") ? "es" : "en"));
+
+// El correo se monta al pulsar el botón, para que los robots de spam no lo lean.
+const correo = ["pepelacor847", "gmail.com"].join("@");
+const btnMostrar = document.getElementById("mostrar-correo");
+const enlace = document.getElementById("correo");
+const btnCopiar = document.getElementById("copiar-correo");
+
+btnMostrar.addEventListener("click", () => {
+  enlace.href = "mailto:" + correo;
+  enlace.textContent = correo;
+  enlace.hidden = false;
+  btnCopiar.hidden = false;
+  btnMostrar.hidden = true;
+  enlace.focus();
+});
+
+btnCopiar.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(correo);
+    btnCopiar.textContent = TEXTOS[idioma]["contact.copied"];
+    setTimeout(() => { btnCopiar.textContent = TEXTOS[idioma]["contact.copy"]; }, 2000);
+  } catch (e) {}
+});
+
+document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
+</script>
+</body>
+</html>
